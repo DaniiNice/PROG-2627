@@ -1,11 +1,8 @@
-for i in range(0, 21, +2):
-    print(i)
-print("Termina 1")
+def miFuncion():
+    x = 200
+    print("Dentro de la función: ",x)
 
-for i in range(1, 21, 2):
-    print(i)
-print("termina 2")
 
-for i in range(0, 100, 2):
-    print(i)
-print("Termina 3")
+x = 300
+miFuncion()
+print("Fuera de la función: ",x)
