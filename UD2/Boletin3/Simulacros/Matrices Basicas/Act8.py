@@ -3,6 +3,12 @@ matriz = [[6, 2, 9, 4], [7, 5, 1, 8], [3, 10, 12, 0]]
 # [7, 5, 1, 8]
 # [3, 10, 12, 0]
 
+matrizDiagonal = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]
+# [1, 2, 3, 4]
+# [5, 6, 7, 8]
+# [9, 10, 11, 12]
+# [13, 14, 15, 16]
+
 def devuelveElemento(matriz, fila, columna):
     elemento = ""
     elemento = matriz[fila][columna]
@@ -69,6 +75,57 @@ def traspuesta(matriz):
         matrizTraspuesta.append(devuelveColumna(matriz, columna)) 
     return matrizTraspuesta
 
+def esCuadrada(matriz):
+    cuadrada = False
+    if len(matriz) == len(matriz[0]):
+        cuadrada = True
+    return cuadrada
+
+def devuelveDiagonalPrincipal(matriz):
+    diagonal = []
+    cont = 0
+    if esCuadrada(matriz):
+        for fila in matriz:
+            diagonal.append(fila[cont])
+            cont += 1
+    return diagonal
+
+def devuelveDiagonalSecundaria(matriz):
+    diagonal = []
+    cont = -1
+    if esCuadrada(matriz):
+        for fila in matriz:
+            diagonal.append(fila[cont])
+            cont -= 1
+    return diagonal
+
+def sumaDiagonal(matriz, esPrincipal):
+    diagonal = []
+    suma = 0
+    if esPrincipal:
+        diagonal = devuelveDiagonalPrincipal(matriz)
+        for i in diagonal:
+            suma += i
+    else:
+        diagonal = devuelveDiagonalSecundaria(matriz)
+        for i in diagonal:
+            suma += i
+    return suma
+
+def tablaMultiplicar():
+    matrizNueva = []
+    for fila in range(5):
+        filaActual = []
+        for columna in range(6):
+            filaActual.append((fila + 1) * (columna + 1))
+        matrizNueva.append(filaActual)
+    # [1, 2, 3, 4, 5, 6]
+    # [2, 4, 6, 8, 10, 12]
+    # [3, 6, 9, 12, 15, 18]
+    # [4, 8, 12, 16, 20, 24]
+    # [5, 10, 15, 20, 25, 30]
+    return matrizNueva
+
 
 print("-- Act 1.A --")
 print(f"{devuelveElemento(matriz, 2, 1)}\n")
@@ -93,7 +150,23 @@ print("-- Act 5.A --")
 print(f"{minimoFila(matriz, 2)}\n")
 
 print("-- Act 5.B --")
-print(f"{minimoTotal(matriz)}")
+print(f"{minimoTotal(matriz)}\n")
 
 print("-- Act 6 --")
-print(f"{traspuesta(matriz)}")
+print(f"{traspuesta(matriz)}\n")
+
+print("-- Act 7.A --")
+print(f"{esCuadrada(matriz)}")
+print(f"{esCuadrada(matrizDiagonal)}\n")
+
+print("-- Act 7.B --")
+print(f"{devuelveDiagonalPrincipal(matriz)}")
+print(f"{devuelveDiagonalPrincipal(matrizDiagonal)}")
+print(f"{devuelveDiagonalSecundaria(matrizDiagonal)}\n")
+
+print("-- Act 7.C --")
+print(f"{sumaDiagonal(matrizDiagonal, True)}")
+print(f"{sumaDiagonal(matrizDiagonal, False)}\n")
+
+print("-- Act 8 --")
+print(f"{tablaMultiplicar()}")
